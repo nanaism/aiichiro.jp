@@ -38,9 +38,9 @@ const TechObject = () => {
     }
 
     if (coreRef.current) {
-       // Core pulses
-       const pulse = 1 + Math.sin(state.clock.elapsedTime * 2) * 0.1;
-       coreRef.current.scale.set(pulse, pulse, pulse);
+      // Core pulses
+      const pulse = 1 + Math.sin(state.clock.elapsedTime * 2) * 0.1;
+      coreRef.current.scale.set(pulse, pulse, pulse);
     }
   });
 
@@ -65,8 +65,8 @@ const TechObject = () => {
           <meshStandardMaterial color="#111" flatShading wireframe />
         </mesh>
         <mesh scale={[0.9, 0.9, 0.9]}>
-           <icosahedronGeometry args={[1, 0]} />
-           <meshBasicMaterial color="#FFCC00" wireframe transparent opacity={0.1} />
+          <icosahedronGeometry args={[1, 0]} />
+          <meshBasicMaterial color="#FFCC00" wireframe transparent opacity={0.1} />
         </mesh>
       </group>
 
@@ -136,7 +136,7 @@ export const BackgroundScene = () => {
         <Environment preset="city" />
 
         <Float speed={1.5} rotationIntensity={0.2} floatIntensity={0.2}>
-           <TechObject />
+          <TechObject />
         </Float>
 
         <ContactShadows opacity={0.3} scale={20} blur={2} far={4} color="#000" />
