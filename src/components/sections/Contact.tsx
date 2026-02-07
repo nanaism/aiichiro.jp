@@ -1,16 +1,15 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { CONTACT_CONTENT } from '../data/content';
+import { motion } from 'motion/react';
+import { CONTACT_CONTENT } from '../../data/content';
 
 interface Props {
   id: string;
 }
 
-export const Contact: React.FC<Props> = ({ id }) => {
+export const Contact = ({ id }: Props) => {
   return (
-    <section id={id} className="relative py-32 bg-[#FFCC00] overflow-hidden">
+    <section id={id} className="relative py-32 bg-accent overflow-hidden">
       {/* Static Dot Matrix Background */}
-      <div 
+      <div
         className="absolute inset-0 pointer-events-none opacity-20"
         style={{
             backgroundImage: 'radial-gradient(#000 1.5px, transparent 1.5px)',
@@ -33,20 +32,21 @@ export const Contact: React.FC<Props> = ({ id }) => {
                 </span>
             </div>
             <br />
-            
-            <h2 className="inline-block text-left text-4xl md:text-6xl font-black text-[#111] leading-tight mb-8 whitespace-pre-line">
+
+            <h2 className="inline-block text-left text-4xl md:text-6xl font-black text-primary leading-tight mb-8 whitespace-pre-line">
                 {CONTACT_CONTENT.title}
             </h2>
-            
+
             <p className="text-black/70 font-medium text-sm md:text-base tracking-widest uppercase mb-12">
                 {CONTACT_CONTENT.subtitle}
             </p>
 
-            <a 
+            <a
                 href={CONTACT_CONTENT.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative inline-flex items-center justify-center bg-[#111] text-white font-bold py-5 px-12 md:px-16 text-lg tracking-widest shadow-2xl overflow-hidden hover:shadow-xl transition-all hover:-translate-y-1"
+                aria-label="Contact via X/Twitter (opens in new tab)"
+                className="group relative inline-flex items-center justify-center bg-primary text-white font-bold py-5 px-12 md:px-16 text-lg tracking-widest shadow-2xl overflow-hidden hover:shadow-xl transition-all hover:-translate-y-1"
             >
                 <span className="relative z-10 flex items-center gap-4">
                    {CONTACT_CONTENT.buttonText}
@@ -54,7 +54,7 @@ export const Contact: React.FC<Props> = ({ id }) => {
                     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                   </svg>
                 </span>
-                
+
                 <div className="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left z-0 opacity-10"></div>
             </a>
         </motion.div>

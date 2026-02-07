@@ -21,7 +21,10 @@ export const HERO_CONTENT = {
 export const ABOUT_CONTENT = {
   id: "pain",
   varaText: "Philosophy",
-  title: "技術で、\n<span class='text-gray-400'>形にする。</span>",
+  titleLines: [
+    { text: "技術で、", muted: false },
+    { text: "形にする。", muted: true },
+  ],
   paragraphs: [
     "コードを書くのは、ただの作業じゃない。\n頭の中にあるロジックを、誰でも触れる「形」に落とし込む仕事だと思っています。",
     "複雑な要件を、シンプルな設計へ。\n使いにくいUIを、迷わず触れるインターフェースへ。",

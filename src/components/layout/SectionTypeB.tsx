@@ -1,16 +1,16 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { useRef, type ReactNode } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
 
 interface Props {
   id: string;
   title: string;
   description: string;
   tag: string;
-  visualComponent: React.ReactNode;
-  reverse?: boolean; // Option to swap left/right positions
+  visualComponent: ReactNode;
+  reverse?: boolean;
 }
 
-export const SectionTypeB: React.FC<Props> = ({ id, title, description, tag, visualComponent, reverse = false }) => {
+export const SectionTypeB = ({ id, title, description, tag, visualComponent, reverse = false }: Props) => {
   const containerRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -22,7 +22,7 @@ export const SectionTypeB: React.FC<Props> = ({ id, title, description, tag, vis
   return (
     <section id={id} ref={containerRef} className="py-32 md:py-48 bg-transparent relative z-10 overflow-hidden">
       <div className="container mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
-        
+
         {/* Visual Side */}
         <div className={`md:col-span-6 order-1 ${reverse ? 'md:order-2' : 'md:order-1'}`}>
           <motion.div
@@ -40,7 +40,7 @@ export const SectionTypeB: React.FC<Props> = ({ id, title, description, tag, vis
 
         {/* Text Content Side */}
         <div className={`md:col-span-6 order-2 ${reverse ? 'md:order-1' : 'md:order-2'}`}>
-          <motion.div 
+          <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-20%" }}
@@ -56,19 +56,19 @@ export const SectionTypeB: React.FC<Props> = ({ id, title, description, tag, vis
             }}
             className="flex flex-col items-start bg-white/80 backdrop-blur-sm p-8 rounded-sm border border-gray-100 shadow-sm"
           >
-             <motion.span 
+             <motion.span
                 variants={{ hidden: { opacity: 0, x: -20 }, visible: { opacity: 1, x: 0, transition: { duration: 0.5 } } }}
                 className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-4 flex items-center gap-2"
              >
                 <span className="w-8 h-[1px] bg-gray-400"></span>
                 {tag}
              </motion.span>
-             
+
              <div className="mb-8">
                  <h2 className="text-3xl md:text-5xl font-black leading-tight">
                     {title.split('\n').map((t, i) => (
-                        <motion.span 
-                            key={i} 
+                        <motion.span
+                            key={i}
                             variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } } }}
                             className="block"
                         >
@@ -78,9 +78,9 @@ export const SectionTypeB: React.FC<Props> = ({ id, title, description, tag, vis
                  </h2>
              </div>
 
-             <motion.p 
+             <motion.p
                 variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6 } } }}
-                className="text-gray-600 text-lg leading-loose border-l-4 border-[#FFCC00] pl-6 whitespace-pre-wrap"
+                className="text-gray-600 text-lg leading-loose border-l-4 border-accent pl-6 whitespace-pre-wrap"
              >
                 {description}
              </motion.p>

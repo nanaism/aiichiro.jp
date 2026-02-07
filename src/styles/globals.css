@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #111111;
+  --color-secondary: #666666;
+  --color-accent: #FFCC00;
+  --color-accent-light: #FFF8D6;
+  --color-surface: #F5F5F5;
+  --color-white: #FFFFFF;
+  --font-sans: 'Noto Sans JP', sans-serif;
+  --font-serif: 'Shippori Mincho', serif;
+  --font-handwriting: 'Satisfy', cursive;
+  --font-mono-jb: 'JetBrains Mono', monospace;
+  --font-mono-mplus: 'M PLUS 1 Code', monospace;
+}
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background-color: #F5F5F5;
+  color: #111111;
+  overflow-x: hidden;
+}
+
+.font-serif {
+  font-family: 'Shippori Mincho', serif;
+}
+
+.font-handwriting {
+  font-family: 'Satisfy', cursive;
+}
+
+.font-mono-jb {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.font-mplus {
+  font-family: 'M PLUS 1 Code', monospace;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom selection color */
+::selection {
+  background: #FFCC00;
+  color: #111;
+}
+
+/* Hide scrollbar for cleaner look in some areas */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Mask for linear fade effect in preloader */
+.mask-linear-fade {
+  mask-image: linear-gradient(to bottom, transparent, black 20%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 20%);
+}

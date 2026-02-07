@@ -1,0 +1,68 @@
+.scene-3d {
+    perspective: 1000px;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.cube-container {
+    width: 60px;
+    height: 60px;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: spin-cube 3s infinite linear;
+}
+.cube-face {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 1px solid #444;
+    background: rgba(20, 20, 20, 0.4);
+    box-shadow: 0 0 15px rgba(0,0,0,0.5) inset;
+}
+/* Glowing edges for active state */
+.cube-face.glow {
+    border-color: #FFCC00;
+    box-shadow: 0 0 8px rgba(255, 204, 0, 0.3);
+}
+
+.face-front  { transform: rotateY(0deg) translateZ(30px); }
+.face-back   { transform: rotateY(180deg) translateZ(30px); }
+.face-right  { transform: rotateY(90deg) translateZ(30px); }
+.face-left   { transform: rotateY(-90deg) translateZ(30px); }
+.face-top    { transform: rotateX(90deg) translateZ(30px); }
+.face-bottom { transform: rotateX(-90deg) translateZ(30px); }
+
+/* Inner Core */
+.core-container {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 20px;
+    left: 20px;
+    transform-style: preserve-3d;
+    animation: spin-core 2s infinite linear reverse;
+}
+.core-face {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #FFCC00;
+    opacity: 0.8;
+}
+.cf-front  { transform: rotateY(0deg) translateZ(10px); }
+.cf-back   { transform: rotateY(180deg) translateZ(10px); }
+.cf-right  { transform: rotateY(90deg) translateZ(10px); }
+.cf-left   { transform: rotateY(-90deg) translateZ(10px); }
+.cf-top    { transform: rotateX(90deg) translateZ(10px); }
+.cf-bottom { transform: rotateX(-90deg) translateZ(10px); }
+
+@keyframes spin-cube {
+    0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+    100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+}
+@keyframes spin-core {
+    0% { transform: rotateX(0deg) rotateY(0deg); }
+    100% { transform: rotateX(-360deg) rotateY(-360deg); }
+}
