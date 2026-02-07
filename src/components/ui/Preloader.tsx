@@ -4,16 +4,19 @@ import '../../styles/preloader.css';
 
 interface Props {
   onLoadingComplete: () => void;
+  scenesReady?: boolean;
 }
 
-export const Preloader = ({ onLoadingComplete }: Props) => {
+export const Preloader = ({ onLoadingComplete, scenesReady = false }: Props) => {
   const [progress, setProgress] = useState(0);
   const [isPageLoaded, setIsPageLoaded] = useState(false);
+  const [forceReady, setForceReady] = useState(false);
 
-  // Monitor page load status with safety fallback
+  const allReady = (isPageLoaded && scenesReady) || forceReady;
+
+  // Monitor page load status
   useEffect(() => {
     const handleLoad = async () => {
-      // Safe check for font loading API
       if (document.fonts && document.fonts.ready) {
         try {
           await document.fonts.ready;
@@ -30,10 +33,10 @@ export const Preloader = ({ onLoadingComplete }: Props) => {
       window.addEventListener('load', handleLoad);
     }
 
-    // Safety fallback: Force load state after 3 seconds even if assets hang
+    // Safety fallback: Force completion after 8 seconds even if 3D scenes hang
     const safetyTimer = setTimeout(() => {
-      setIsPageLoaded(true);
-    }, 3000);
+      setForceReady(true);
+    }, 8000);
 
     return () => {
       window.removeEventListener('load', handleLoad);
@@ -48,13 +51,13 @@ export const Preloader = ({ onLoadingComplete }: Props) => {
         // If already finished, do nothing
         if (prev >= 100) return 100;
 
-        // If page is not loaded yet, stall at 85
-        if (!isPageLoaded && prev >= 85) {
+        // If not all ready, stall at 85
+        if (!allReady && prev >= 85) {
             return prev < 85.5 ? prev + 0.1 : prev;
         }
 
-        // If loaded, accelerate to 100
-        if (isPageLoaded) {
+        // If all ready, accelerate to 100
+        if (allReady) {
             const increment = Math.max(2, (100 - prev) / 4);
             return prev + increment >= 99.5 ? 100 : prev + increment;
         }
@@ -65,7 +68,7 @@ export const Preloader = ({ onLoadingComplete }: Props) => {
     }, 20);
 
     return () => clearInterval(interval);
-  }, [isPageLoaded]);
+  }, [allReady]);
 
   // Check for completion
   useEffect(() => {
@@ -125,7 +128,7 @@ export const Preloader = ({ onLoadingComplete }: Props) => {
             </div>
 
             <p className="mt-4 text-[10px] tracking-[0.3em] uppercase text-gray-500 font-medium">
-                Initializing Environment
+                {allReady ? 'Ready' : isPageLoaded ? 'Rendering 3D Scene' : 'Initializing Environment'}
             </p>
         </div>
 

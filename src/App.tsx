@@ -19,6 +19,7 @@ import { ProfileScene } from './components/scenes/ProfileScene';
 
 const App = () => {
   const [isLoading, setIsLoading] = useState(true);
+  const [scenesReady, setScenesReady] = useState(false);
 
   useEffect(() => {
     if (isLoading) {
@@ -37,19 +38,20 @@ const App = () => {
 
       <AnimatePresence mode="wait">
         {isLoading && (
-          <Preloader onLoadingComplete={() => setIsLoading(false)} />
+          <Preloader scenesReady={scenesReady} onLoadingComplete={() => setIsLoading(false)} />
         )}
       </AnimatePresence>
+
+      {/* Background 3D scene - always rendered so it loads behind the preloader */}
+      <ErrorBoundary onError={() => setScenesReady(true)}>
+        <Suspense fallback={null}>
+          <BackgroundScene onReady={() => setScenesReady(true)} />
+        </Suspense>
+      </ErrorBoundary>
 
       {!isLoading && (
         <>
           <Navigation />
-
-          <ErrorBoundary>
-            <Suspense fallback={null}>
-              <BackgroundScene />
-            </Suspense>
-          </ErrorBoundary>
 
           <main id="main-content" className="relative z-10">
             <Hero />

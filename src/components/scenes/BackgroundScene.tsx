@@ -159,7 +159,22 @@ const FloatingParticles = () => {
   );
 };
 
-export const BackgroundScene = () => {
+const ReadyReporter = ({ onReady }: { onReady: () => void }) => {
+  const reported = useRef(false);
+  useFrame(() => {
+    if (!reported.current) {
+      reported.current = true;
+      setTimeout(onReady, 0);
+    }
+  });
+  return null;
+};
+
+interface BackgroundSceneProps {
+  onReady?: () => void;
+}
+
+export const BackgroundScene = ({ onReady }: BackgroundSceneProps) => {
   return (
     <div aria-hidden="true" className="fixed inset-0 w-full h-full pointer-events-none z-0">
       <Canvas gl={{ antialias: true, alpha: true }}>
@@ -175,6 +190,8 @@ export const BackgroundScene = () => {
         <FloatingParticles />
 
         <ContactShadows opacity={0.3} scale={20} blur={2} far={4} color="#000" />
+
+        {onReady && <ReadyReporter onReady={onReady} />}
       </Canvas>
     </div>
   );
