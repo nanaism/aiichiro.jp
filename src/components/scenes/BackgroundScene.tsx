@@ -1,6 +1,6 @@
 import { useRef, useMemo } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Float, PerspectiveCamera, Environment, ContactShadows } from '@react-three/drei';
+import { Float, PerspectiveCamera, Environment, ContactShadows, Edges } from '@react-three/drei';
 import * as THREE from 'three';
 import { useScrollProgress } from '../../hooks/useScrollProgress';
 
@@ -58,15 +58,12 @@ const TechObject = () => {
         <meshStandardMaterial color="#333" wireframe />
       </mesh>
 
-      {/* Central Core */}
+      {/* Central Core - High Density Wireframe */}
       <group>
         <mesh ref={coreRef}>
-          <icosahedronGeometry args={[1, 1]} />
-          <meshStandardMaterial color="#111" flatShading wireframe />
-        </mesh>
-        <mesh scale={[0.9, 0.9, 0.9]}>
-          <icosahedronGeometry args={[1, 0]} />
-          <meshBasicMaterial color="#FFCC00" wireframe transparent opacity={0.1} />
+          {/* Increased detail for "huge number of faces" - Level 4 is ~5000 faces */}
+          <icosahedronGeometry args={[1, 4]} />
+          <meshBasicMaterial color="#222" wireframe transparent opacity={0.4} />
         </mesh>
       </group>
 
