@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { ABOUT_CONTENT } from '../../data/content';
-import { RubiksScene } from '../visuals/RubiksScene';
+import { RubiksScene } from '../scenes/RubiksScene';
 import { ErrorBoundary } from '../ui/ErrorBoundary';
 
 export const About = () => {

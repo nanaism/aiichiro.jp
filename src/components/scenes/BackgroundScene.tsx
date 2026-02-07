@@ -126,7 +126,7 @@ const FloatingParticles = () => {
   );
 };
 
-export const ThreeScene = () => {
+export const BackgroundScene = () => {
   return (
     <div aria-hidden="true" className="fixed inset-0 w-full h-full pointer-events-none z-0">
       <Canvas gl={{ antialias: true, alpha: true }}>

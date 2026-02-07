@@ -21,8 +21,8 @@ No test framework, linter, or formatter is configured.
 **App.tsx** orchestrates the full page layout:
 1. `Preloader` — 3D cube loading animation (blocks scroll until complete)
 2. `Navigation` — Fixed top navbar
-3. `ThreeScene` — Fixed background 3D scene (rotating rings + particles), loaded via `Suspense` + `ErrorBoundary`
-4. Sections in order: `Hero` → `About` → `SectionTypeB` (Policy + OrigamiScene) → `TechStack` → `SectionTypeB` (Profile + ProfileScene) → `Contact` → `Footer`
+3. `BackgroundScene` — Fixed background 3D scene (rotating rings + particles), loaded via `Suspense` + `ErrorBoundary`
+4. Sections in order: `Hero` → `About` → `TwoColumnSection` (Policy + BuildingBlocksScene) → `TechStack` → `TwoColumnSection` (Profile + ProfileScene) → `Contact` → `Footer`
 
 **Directory structure:**
 ```
@@ -37,10 +37,10 @@ src/
   data/content.ts             ← All text content
   hooks/useScrollProgress.ts  ← Scroll progress for ThreeScene
   components/
-    layout/                   ← Navigation, Footer, SectionTypeB
+    layout/                   ← Navigation, Footer, TwoColumnSection
     sections/                 ← Hero, About, TechStack, Contact
     ui/                       ← Preloader, ErrorBoundary
-    visuals/                  ← ThreeScene, RubiksScene, OrigamiScene, ProfileScene
+    scenes/                   ← BackgroundScene, RubiksScene, BuildingBlocksScene, ProfileScene
 ```
 
 **Content:** All text content is centralized in `src/data/content.ts`. Edit content there, not in components.

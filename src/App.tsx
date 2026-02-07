@@ -2,8 +2,8 @@ import { useState, useEffect, Suspense } from 'react';
 import { AnimatePresence } from 'motion/react';
 import { Navigation } from './components/layout/Navigation';
 import { Hero } from './components/sections/Hero';
-import { ThreeScene } from './components/visuals/ThreeScene';
-import { SectionTypeB } from './components/layout/SectionTypeB';
+import { BackgroundScene } from './components/scenes/BackgroundScene';
+import { TwoColumnSection } from './components/layout/TwoColumnSection';
 import { About } from './components/sections/About';
 import { TechStack } from './components/sections/TechStack';
 import { Contact } from './components/sections/Contact';
@@ -13,9 +13,9 @@ import { ErrorBoundary } from './components/ui/ErrorBoundary';
 import { SECTION_IDS } from './constants';
 import { POLICY_CONTENT, PROFILE_CONTENT } from './data/content';
 
-// Visuals
-import { ConstructionScene } from './components/visuals/OrigamiScene';
-import { ProfileScene } from './components/visuals/ProfileScene';
+// Scenes
+import { BuildingBlocksScene } from './components/scenes/BuildingBlocksScene';
+import { ProfileScene } from './components/scenes/ProfileScene';
 
 const App = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -47,7 +47,7 @@ const App = () => {
 
           <ErrorBoundary>
             <Suspense fallback={null}>
-              <ThreeScene />
+              <BackgroundScene />
             </Suspense>
           </ErrorBoundary>
 
@@ -56,17 +56,17 @@ const App = () => {
 
             <About />
 
-            <SectionTypeB
+            <TwoColumnSection
               id="pain-visual"
               title={POLICY_CONTENT.title}
               description={POLICY_CONTENT.description}
               tag={POLICY_CONTENT.tag}
-              visualComponent={<ErrorBoundary><ConstructionScene /></ErrorBoundary>}
+              visualComponent={<ErrorBoundary><BuildingBlocksScene /></ErrorBoundary>}
             />
 
             <TechStack />
 
-            <SectionTypeB
+            <TwoColumnSection
               id={SECTION_IDS.PROFILE}
               title={PROFILE_CONTENT.title}
               description={PROFILE_CONTENT.description}

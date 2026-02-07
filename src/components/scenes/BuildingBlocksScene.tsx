@@ -176,7 +176,7 @@ const ConstructionModel = () => {
 // Main Component
 // -----------------------------------------------------------------------------
 
-export const ConstructionScene = () => {
+export const BuildingBlocksScene = () => {
   return (
     <div className="w-full h-[500px] flex items-center justify-center relative bg-[#F8F8F8] rounded-sm overflow-hidden border border-gray-200 shadow-inner">
         {/* Background Grid */}

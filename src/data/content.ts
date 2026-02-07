@@ -19,7 +19,7 @@ export const HERO_CONTENT = {
 };
 
 export const ABOUT_CONTENT = {
-  id: "pain",
+  id: "about",
   varaText: "Philosophy",
   titleLines: [
     { text: "技術で、", muted: false },

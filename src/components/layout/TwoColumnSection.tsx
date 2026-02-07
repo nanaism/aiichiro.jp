@@ -10,7 +10,7 @@ interface Props {
   reverse?: boolean;
 }
 
-export const SectionTypeB = ({ id, title, description, tag, visualComponent, reverse = false }: Props) => {
+export const TwoColumnSection = ({ id, title, description, tag, visualComponent, reverse = false }: Props) => {
   const containerRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
