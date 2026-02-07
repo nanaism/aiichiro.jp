@@ -1,6 +1,6 @@
-import { useRef, useMemo } from 'react';
+import { useRef, useMemo, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Float, PerspectiveCamera, Environment, ContactShadows, Edges } from '@react-three/drei';
+import { Float, PerspectiveCamera, Environment, ContactShadows } from '@react-three/drei';
 import * as THREE from 'three';
 import { useScrollProgress } from '../../hooks/useScrollProgress';
 
@@ -8,7 +8,6 @@ const TechObject = () => {
   const meshRef = useRef<THREE.Group>(null);
   const ringRef1 = useRef<THREE.Mesh>(null);
   const ringRef2 = useRef<THREE.Mesh>(null);
-  const coreRef = useRef<THREE.Mesh>(null);
   const scrollProgress = useScrollProgress();
 
   useFrame((state) => {
@@ -37,11 +36,6 @@ const TechObject = () => {
       ringRef2.current.scale.set(scale, scale, scale);
     }
 
-    if (coreRef.current) {
-      // Core pulses
-      const pulse = 1 + Math.sin(state.clock.elapsedTime * 2) * 0.1;
-      coreRef.current.scale.set(pulse, pulse, pulse);
-    }
   });
 
   return (
@@ -58,14 +52,11 @@ const TechObject = () => {
         <meshStandardMaterial color="#333" wireframe />
       </mesh>
 
-      {/* Central Core - High Density Wireframe */}
-      <group>
-        <mesh ref={coreRef}>
-          {/* Increased detail for "huge number of faces" - Level 4 is ~5000 faces */}
-          <icosahedronGeometry args={[1, 4]} />
-          <meshBasicMaterial color="#222" wireframe transparent opacity={0.4} />
-        </mesh>
-      </group>
+      {/* Central Core - Wireframe */}
+      <mesh>
+        <icosahedronGeometry args={[1, 4]} />
+        <meshBasicMaterial color="#222" wireframe transparent opacity={0.4} />
+      </mesh>
 
       {/* Floating Particles */}
       <FloatingParticles />
@@ -102,7 +93,7 @@ const FloatingParticles = () => {
     return { matrices: mat, colors: col };
   }, []);
 
-  useMemo(() => {
+  useEffect(() => {
     if (meshRef.current) {
       for (let i = 0; i < count; i++) {
         meshRef.current.setMatrixAt(i, matrices[i]);
