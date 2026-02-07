@@ -4,6 +4,24 @@ import { Float, PerspectiveCamera, Environment, ContactShadows } from '@react-th
 import * as THREE from 'three';
 import { useScrollProgress } from '../../hooks/useScrollProgress';
 
+const PARTICLE_COUNT = 150;
+
+const INITIAL_PARTICLES = Array.from({ length: PARTICLE_COUNT }, () => ({
+  position: new THREE.Vector3(
+    (Math.random() - 0.5) * 20,
+    (Math.random() - 0.5) * 20,
+    (Math.random() - 0.5) * 20,
+  ),
+  scale: Math.random() * 0.06 + 0.02,
+  velocity: new THREE.Vector3(
+    (Math.random() - 0.5) * 0.6,
+    (Math.random() - 0.5) * 0.6,
+    (Math.random() - 0.5) * 0.6,
+  ),
+  rotSpeed: (Math.random() - 0.5) * 2,
+  phase: Math.random() * Math.PI * 2,
+}));
+
 const TechObject = () => {
   const meshRef = useRef<THREE.Group>(null);
   const ringRef1 = useRef<THREE.Mesh>(null);
@@ -63,40 +81,15 @@ const TechObject = () => {
 };
 
 const FloatingParticles = () => {
-  const count = 150;
   const meshRef = useRef<THREE.InstancedMesh>(null);
-
-  const particles = useMemo(() => {
-    const data = [];
-    for (let i = 0; i < count; i++) {
-      data.push({
-        position: new THREE.Vector3(
-          (Math.random() - 0.5) * 20,
-          (Math.random() - 0.5) * 20,
-          (Math.random() - 0.5) * 20,
-        ),
-        scale: Math.random() * 0.06 + 0.02,
-        // 各パーティクルがそれぞれ異なる方向に漂う
-        velocity: new THREE.Vector3(
-          (Math.random() - 0.5) * 0.6,
-          (Math.random() - 0.5) * 0.6,
-          (Math.random() - 0.5) * 0.6,
-        ),
-        // 個別の回転速度
-        rotSpeed: (Math.random() - 0.5) * 2,
-        // 自然な動きを出すための位相オフセット
-        phase: Math.random() * Math.PI * 2,
-      });
-    }
-    return data;
-  }, []);
+  const particles = useRef(INITIAL_PARTICLES);
 
   const colors = useMemo(() => {
-    const col = new Float32Array(count * 3);
+    const col = new Float32Array(PARTICLE_COUNT * 3);
     const accentColor = new THREE.Color("#FFCC00");
     const grayColor = new THREE.Color("#CCC");
 
-    for (let i = 0; i < count; i++) {
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
       const c = i % 3 === 0 ? accentColor : grayColor;
       col[i * 3] = c.r;
       col[i * 3 + 1] = c.g;
@@ -124,8 +117,8 @@ const FloatingParticles = () => {
     const t = state.clock.elapsedTime;
     const bound = 12;
 
-    for (let i = 0; i < count; i++) {
-      const p = particles[i];
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      const p = particles.current[i];
 
       // 速度にサイン波を加えて有機的な揺らぎを生む
       p.position.x += p.velocity.x * 0.008 + Math.sin(t * 0.3 + p.phase) * 0.002;
@@ -152,7 +145,7 @@ const FloatingParticles = () => {
   });
 
   return (
-    <instancedMesh ref={meshRef} args={[undefined, undefined, count]}>
+    <instancedMesh ref={meshRef} args={[undefined, undefined, PARTICLE_COUNT]}>
       <boxGeometry args={[1, 1, 1]} />
       <meshBasicMaterial transparent opacity={0.6} vertexColors />
     </instancedMesh>

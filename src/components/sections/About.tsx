@@ -8,8 +8,9 @@ export const About = () => {
     const varaRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        if (window.Vara && varaRef.current) {
-            varaRef.current.innerHTML = '';
+        const node = varaRef.current;
+        if (window.Vara && node) {
+            node.innerHTML = '';
             try {
                 new window.Vara(
                     "#about-vara",
@@ -33,8 +34,8 @@ export const About = () => {
         }
 
         return () => {
-            if (varaRef.current) {
-                varaRef.current.innerHTML = '';
+            if (node) {
+                node.innerHTML = '';
             }
         };
     }, []);

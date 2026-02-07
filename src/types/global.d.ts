@@ -14,11 +14,11 @@ interface VaraTextOptions {
   autoAnimation?: boolean;
 }
 
-declare class Vara {
-  constructor(selector: string, fontUrl: string, texts: VaraTextOptions[]);
-}
-
 declare global {
+  class Vara {
+    constructor(selector: string, fontUrl: string, texts: VaraTextOptions[]);
+  }
+
   interface Window {
     Vara: typeof Vara;
   }
@@ -26,6 +26,7 @@ declare global {
 
 declare module 'react' {
   namespace JSX {
+    // eslint-disable-next-line @typescript-eslint/no-empty-object-type
     interface IntrinsicElements extends ThreeElements {}
   }
 }

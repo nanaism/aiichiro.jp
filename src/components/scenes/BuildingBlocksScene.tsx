@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react';
+import { useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { ContactShadows, Environment, Float, RoundedBox, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
@@ -102,66 +102,62 @@ const LegoBlock = ({ position, color, delay, isStud = true }: BlockProps) => {
 // シーン組み立てロジック
 // -----------------------------------------------------------------------------
 
+function generateBlocks(): BlockProps[] {
+    const items: BlockProps[] = [];
+
+    const addBlock = (x: number, y: number, z: number, color: string) => {
+        const wx = x * BLOCK_SIZE;
+        const wz = z * BLOCK_SIZE;
+        const wy = y * BLOCK_HEIGHT - 1.5;
+
+        const levelDelay = y * 0.5;
+        const randomDelay = Math.random() * 0.3;
+        const spiralDelay = (Math.atan2(x, z) + Math.PI) * 0.1;
+
+        items.push({
+            position: [wx, wy, wz],
+            color,
+            delay: levelDelay + spiralDelay + randomDelay,
+            isStud: true
+        });
+    };
+
+    for (let x = -1; x <= 1; x++) {
+        for (let z = -1; z <= 1; z++) {
+            addBlock(x, 0, z, ORIGAMI_THEME.black);
+        }
+    }
+
+    for (let x = -1; x <= 1; x++) {
+        for (let z = -1; z <= 1; z++) {
+            if (x === 0 && z === 0) {
+                addBlock(x, 1, z, ORIGAMI_THEME.black);
+            } else {
+                addBlock(x, 1, z, ORIGAMI_THEME.white);
+            }
+        }
+    }
+
+    addBlock(0, 2, 0, ORIGAMI_THEME.accent);
+    addBlock(1, 2, 0, ORIGAMI_THEME.accent);
+    addBlock(-1, 2, 0, ORIGAMI_THEME.accent);
+    addBlock(0, 2, 1, ORIGAMI_THEME.accent);
+    addBlock(0, 2, -1, ORIGAMI_THEME.accent);
+
+    addBlock(1, 2, 1, ORIGAMI_THEME.white);
+    addBlock(-1, 2, 1, ORIGAMI_THEME.white);
+    addBlock(1, 2, -1, ORIGAMI_THEME.white);
+    addBlock(-1, 2, -1, ORIGAMI_THEME.white);
+
+    addBlock(0, 3, 0, ORIGAMI_THEME.accent);
+
+    return items;
+}
+
+const BLOCKS = generateBlocks();
+
 const ConstructionModel = () => {
-    const blocks = useMemo(() => {
-        const items: BlockProps[] = [];
-
-        const addBlock = (x: number, y: number, z: number, color: string) => {
-            // グリッド座標からワールド座標へ変換する
-            // x, zは中心基準、yは上方向へ積み上がる
-            const wx = x * BLOCK_SIZE;
-            const wz = z * BLOCK_SIZE;
-            const wy = y * BLOCK_HEIGHT - 1.5; // 垂直方向の中心を合わせるオフセット
-
-            // Y方向の層に応じたディレイ（下層から順に）＋螺旋状のランダム遅延
-            const levelDelay = y * 0.5;
-            const randomDelay = Math.random() * 0.3;
-            const spiralDelay = (Math.atan2(x, z) + Math.PI) * 0.1;
-
-            items.push({
-                position: [wx, wy, wz],
-                color,
-                delay: levelDelay + spiralDelay + randomDelay,
-                isStud: true
-            });
-        };
-
-        // レベル0: 3x3の土台（黒）
-        for (let x = -1; x <= 1; x++) {
-            for (let z = -1; z <= 1; z++) {
-                addBlock(x, 0, z, ORIGAMI_THEME.black);
-            }
-        }
-
-        // レベル1: 外周（白）＋中央（黒）
-        for (let x = -1; x <= 1; x++) {
-            for (let z = -1; z <= 1; z++) {
-                if (x === 0 && z === 0) {
-                    addBlock(x, 1, z, ORIGAMI_THEME.black);
-                } else {
-                    addBlock(x, 1, z, ORIGAMI_THEME.white);
-                }
-            }
-        }
-
-        // レベル2: 十字（アクセント色）＋四隅（白）
-        addBlock(0, 2, 0, ORIGAMI_THEME.accent);
-        addBlock(1, 2, 0, ORIGAMI_THEME.accent);
-        addBlock(-1, 2, 0, ORIGAMI_THEME.accent);
-        addBlock(0, 2, 1, ORIGAMI_THEME.accent);
-        addBlock(0, 2, -1, ORIGAMI_THEME.accent);
-
-        // レベル2の四隅
-        addBlock(1, 2, 1, ORIGAMI_THEME.white);
-        addBlock(-1, 2, 1, ORIGAMI_THEME.white);
-        addBlock(1, 2, -1, ORIGAMI_THEME.white);
-        addBlock(-1, 2, -1, ORIGAMI_THEME.white);
-
-        // レベル3: 最上段の小さな塔（アクセント色）
-        addBlock(0, 3, 0, ORIGAMI_THEME.accent);
-
-        return items;
-    }, []);
+    const blocks = BLOCKS;
 
     return (
         <group>

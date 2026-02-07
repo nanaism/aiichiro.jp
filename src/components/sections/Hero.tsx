@@ -8,11 +8,12 @@ export const Hero = () => {
   const [showMainContent, setShowMainContent] = useState(false);
 
   useEffect(() => {
+    const node = varaContainerRef.current;
     const startWritingDelay = 1000;
 
     const timer = setTimeout(() => {
-        if (window.Vara && varaContainerRef.current) {
-            varaContainerRef.current.innerHTML = '';
+        if (window.Vara && node) {
+            node.innerHTML = '';
             try {
                 new window.Vara(
                     "#vara-container",
@@ -46,8 +47,8 @@ export const Hero = () => {
     return () => {
         clearTimeout(timer);
         clearTimeout(contentTimer);
-        if (varaContainerRef.current) {
-            varaContainerRef.current.innerHTML = '';
+        if (node) {
+            node.innerHTML = '';
         }
     };
   }, []);
