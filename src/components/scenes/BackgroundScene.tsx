@@ -58,53 +58,98 @@ const TechObject = () => {
         <meshBasicMaterial color="#222" wireframe transparent opacity={0.4} />
       </mesh>
 
-      {/* Floating Particles */}
-      <FloatingParticles />
     </group>
   );
 };
 
 const FloatingParticles = () => {
-  const count = 40;
+  const count = 150;
   const meshRef = useRef<THREE.InstancedMesh>(null);
 
-  const { matrices, colors } = useMemo(() => {
-    const mat = new Array<THREE.Matrix4>(count);
+  const particles = useMemo(() => {
+    const data = [];
+    for (let i = 0; i < count; i++) {
+      data.push({
+        position: new THREE.Vector3(
+          (Math.random() - 0.5) * 20,
+          (Math.random() - 0.5) * 20,
+          (Math.random() - 0.5) * 20,
+        ),
+        scale: Math.random() * 0.06 + 0.02,
+        // Each particle drifts in a unique direction
+        velocity: new THREE.Vector3(
+          (Math.random() - 0.5) * 0.6,
+          (Math.random() - 0.5) * 0.6,
+          (Math.random() - 0.5) * 0.6,
+        ),
+        // Individual rotation speed
+        rotSpeed: (Math.random() - 0.5) * 2,
+        // Phase offset for organic movement
+        phase: Math.random() * Math.PI * 2,
+      });
+    }
+    return data;
+  }, []);
+
+  const colors = useMemo(() => {
     const col = new Float32Array(count * 3);
     const accentColor = new THREE.Color("#FFCC00");
     const grayColor = new THREE.Color("#CCC");
 
     for (let i = 0; i < count; i++) {
-      const x = (Math.random() - 0.5) * 8;
-      const y = (Math.random() - 0.5) * 8;
-      const z = (Math.random() - 0.5) * 8;
-      const scale = Math.random() * 0.05 + 0.02;
-
-      const m = new THREE.Matrix4();
-      m.makeScale(scale, scale, scale);
-      m.setPosition(x, y, z);
-      mat[i] = m;
-
       const c = i % 3 === 0 ? accentColor : grayColor;
       col[i * 3] = c.r;
       col[i * 3 + 1] = c.g;
       col[i * 3 + 2] = c.b;
     }
-    return { matrices: mat, colors: col };
+    return col;
   }, []);
 
   useEffect(() => {
     if (meshRef.current) {
-      for (let i = 0; i < count; i++) {
-        meshRef.current.setMatrixAt(i, matrices[i]);
-      }
-      meshRef.current.instanceMatrix.needsUpdate = true;
       meshRef.current.geometry.setAttribute(
         'color',
         new THREE.InstancedBufferAttribute(colors, 3)
       );
     }
-  }, [matrices, colors]);
+  }, [colors]);
+
+  const tempMatrix = useMemo(() => new THREE.Matrix4(), []);
+  const tempQuat = useMemo(() => new THREE.Quaternion(), []);
+  const tempScale = useMemo(() => new THREE.Vector3(), []);
+  const tempEuler = useMemo(() => new THREE.Euler(), []);
+
+  useFrame((state) => {
+    if (!meshRef.current) return;
+    const t = state.clock.elapsedTime;
+    const bound = 12;
+
+    for (let i = 0; i < count; i++) {
+      const p = particles[i];
+
+      // Move position with velocity + subtle sine wave for organic feel
+      p.position.x += p.velocity.x * 0.008 + Math.sin(t * 0.3 + p.phase) * 0.002;
+      p.position.y += p.velocity.y * 0.008 + Math.cos(t * 0.4 + p.phase) * 0.002;
+      p.position.z += p.velocity.z * 0.008;
+
+      // Wrap around bounds for seamless looping
+      if (p.position.x > bound) p.position.x = -bound;
+      if (p.position.x < -bound) p.position.x = bound;
+      if (p.position.y > bound) p.position.y = -bound;
+      if (p.position.y < -bound) p.position.y = bound;
+      if (p.position.z > bound) p.position.z = -bound;
+      if (p.position.z < -bound) p.position.z = bound;
+
+      // Individual rotation
+      tempEuler.set(t * p.rotSpeed * 0.5, t * p.rotSpeed * 0.3, 0);
+      tempQuat.setFromEuler(tempEuler);
+      tempScale.set(p.scale, p.scale, p.scale);
+      tempMatrix.compose(p.position, tempQuat, tempScale);
+
+      meshRef.current.setMatrixAt(i, tempMatrix);
+    }
+    meshRef.current.instanceMatrix.needsUpdate = true;
+  });
 
   return (
     <instancedMesh ref={meshRef} args={[undefined, undefined, count]}>
@@ -126,6 +171,8 @@ export const BackgroundScene = () => {
         <Float speed={1.5} rotationIntensity={0.2} floatIntensity={0.2}>
           <TechObject />
         </Float>
+
+        <FloatingParticles />
 
         <ContactShadows opacity={0.3} scale={20} blur={2} far={4} color="#000" />
       </Canvas>
