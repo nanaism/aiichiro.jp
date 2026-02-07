@@ -1,6 +1,6 @@
 export const HERO_CONTENT = {
   headerTicker: {
-    label: "Cover Story",
+    label: "Introduction",
     volume: "VOL.01",
     issue: "ISSUE 2025"
   },

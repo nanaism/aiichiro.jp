@@ -170,16 +170,38 @@ export const Hero = () => {
                 ))}
             </motion.div>
 
-            <motion.div
-                className="animate-bounce"
+            <motion.a
+                href={`#${SECTION_IDS.ABOUT}`}
+                className="flex flex-col items-center gap-2 cursor-pointer group"
                 initial={{ opacity: 0 }}
                 animate={showMainContent ? { opacity: 1 } : {}}
                 transition={{ delay: 1.0, duration: 0.8 }}
             >
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M12 5v14M19 12l-7 7-7-7" />
-                </svg>
-            </motion.div>
+                <motion.span
+                    className="text-[10px] font-bold tracking-[0.3em] uppercase text-primary group-hover:text-primary transition-colors duration-300"
+                    animate={{ opacity: [0.4, 1, 0.4] }}
+                    transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+                >
+                    Scroll
+                </motion.span>
+                <div className="relative h-12 w-[1px]">
+                    <div className="absolute inset-0 bg-primary" />
+                    <motion.div
+                        className="absolute top-0 left-0 w-full bg-primary origin-top"
+                        animate={{ scaleY: [0, 1], opacity: [1, 0] }}
+                        transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+                        style={{ height: '100%' }}
+                    />
+                </div>
+                <motion.div
+                    animate={{ y: [0, 4, 0] }}
+                    transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+                >
+                    <svg width="12" height="8" viewBox="0 0 12 8" fill="none" className="text-primary group-hover:text-primary transition-colors duration-300">
+                        <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                </motion.div>
+            </motion.a>
         </div>
       </div>
     </section>
