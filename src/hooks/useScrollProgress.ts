@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * Returns a ref whose `.current` property is the scroll progress (0 to 1).
- * Uses a passive scroll listener instead of reading DOM in useFrame.
+ * スクロール進捗を0〜1で返すrefを提供する。
+ * useFrame内でDOMを読み取る代わりに、passiveなスクロールリスナーを利用している。
  */
 export function useScrollProgress() {
   const progressRef = useRef(0);

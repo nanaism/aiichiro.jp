@@ -13,7 +13,7 @@ import { ErrorBoundary } from './components/ui/ErrorBoundary';
 import { SECTION_IDS } from './constants';
 import { POLICY_CONTENT, PROFILE_CONTENT } from './data/content';
 
-// Scenes
+// シーンコンポーネント
 import { BuildingBlocksScene } from './components/scenes/BuildingBlocksScene';
 import { ProfileScene } from './components/scenes/ProfileScene';
 
@@ -42,7 +42,7 @@ const App = () => {
         )}
       </AnimatePresence>
 
-      {/* Background 3D scene - always rendered so it loads behind the preloader */}
+      {/* 背景3Dシーン — プリローダーの裏で常にレンダリングしておく */}
       <ErrorBoundary onError={() => setScenesReady(true)}>
         <Suspense fallback={null}>
           <BackgroundScene onReady={() => setScenesReady(true)} />

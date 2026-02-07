@@ -37,18 +37,18 @@ body {
   font-family: 'M PLUS 1 Code', monospace;
 }
 
-/* Smooth scrolling */
+/* スムーズスクロール */
 html {
   scroll-behavior: smooth;
 }
 
-/* Custom selection color */
+/* テキスト選択時のカラー */
 ::selection {
   background: #FFCC00;
   color: #111;
 }
 
-/* Hide scrollbar for cleaner look in some areas */
+/* 一部エリアでスクロールバーを隠してすっきり見せる */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -57,7 +57,7 @@ html {
   scrollbar-width: none;
 }
 
-/* Mask for linear fade effect in preloader */
+/* プリローダーのリニアフェードマスク */
 .mask-linear-fade {
   mask-image: linear-gradient(to bottom, transparent, black 20%);
   -webkit-mask-image: linear-gradient(to bottom, transparent, black 20%);

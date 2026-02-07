@@ -55,14 +55,14 @@ export const Hero = () => {
   return (
     <section id={SECTION_IDS.HERO} className="relative w-full h-screen flex flex-col pt-24 pb-12 overflow-hidden bg-transparent">
 
-      {/* Editorial Grid Lines */}
+      {/* エディトリアル風のグリッドライン */}
       <div className="absolute top-0 left-6 md:left-12 bottom-0 w-[1px] bg-gray-200 z-0"></div>
       <div className="absolute top-0 right-6 md:right-12 bottom-0 w-[1px] bg-gray-200 z-0"></div>
       <div className="absolute top-32 left-0 right-0 h-[1px] bg-gray-200 z-0"></div>
 
       <div className="container mx-auto px-6 md:px-12 relative z-10 h-full flex flex-col justify-between">
 
-        {/* Header Area */}
+        {/* ヘッダーエリア */}
         <div className="flex justify-between items-start pt-4 pl-4 md:pl-8 min-h-[40px]">
             <motion.div
                 initial={{ opacity: 0 }}
@@ -83,13 +83,13 @@ export const Hero = () => {
             </motion.div>
         </div>
 
-        {/* Main Content */}
+        {/* メインコンテンツ */}
         <div className="grid grid-cols-12 gap-6 pl-4 md:pl-8">
             <div className="col-span-12 lg:col-span-10">
-                {/* Handwritten Logo */}
+                {/* 手書き風ロゴ */}
                 <div className="h-20 w-full max-w-sm mb-6" id="vara-container" ref={varaContainerRef}></div>
 
-                {/* Main Headline */}
+                {/* メイン見出し */}
                 <motion.h1
                     className="text-5xl md:text-7xl lg:text-8xl font-black font-serif leading-[0.9] tracking-tighter text-primary mb-12 whitespace-pre-line"
                     initial={{ y: 50, opacity: 0 }}
@@ -99,7 +99,7 @@ export const Hero = () => {
                     {HERO_CONTENT.mainHeading}
                 </motion.h1>
 
-                {/* Glass Card */}
+                {/* グラスモーフィズムカード */}
                 <motion.div
                    className="relative overflow-hidden p-8 md:p-10 mt-4 w-full border border-white/30 bg-white/[0.02] max-w-xl"
                    style={{
@@ -157,7 +157,7 @@ export const Hero = () => {
             </div>
         </div>
 
-        {/* Footer Ticker */}
+        {/* フッターティッカー */}
         <div className="w-full border-t border-gray-200 pt-4 flex justify-between items-end pl-4 md:pl-8 min-h-[60px]">
             <motion.div
                 className="flex gap-8 text-[10px] font-bold tracking-widest uppercase text-gray-400"

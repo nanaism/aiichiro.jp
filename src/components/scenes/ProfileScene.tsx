@@ -34,7 +34,7 @@ export const ProfileScene = () => {
 
     return (
         <div className="relative w-full h-[500px] flex items-center justify-center bg-gray-200 rounded-sm overflow-hidden border border-gray-200 shadow-inner">
-            {/* Map Background (Hakata East 3-14-1) */}
+            {/* 地図背景（博多駅東3-14-1） */}
             <div className="absolute inset-0 z-0">
                 <iframe
                     src="https://maps.google.com/maps?q=%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8D%9A%E5%A4%9A%E5%8C%BA%E5%8D%9A%E5%A4%9A%E9%A7%85%E6%9D%B13%E4%B8%81%E7%9B%AE14-1&t=&z=15&ie=UTF8&iwloc=&output=embed"
@@ -46,7 +46,7 @@ export const ProfileScene = () => {
                     referrerPolicy="no-referrer-when-downgrade"
                     title="Office Map"
                 ></iframe>
-                {/* Overlay */}
+                {/* オーバーレイ */}
                 <div className="absolute inset-0 bg-white/20 pointer-events-none"></div>
             </div>
 

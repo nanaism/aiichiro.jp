@@ -8,7 +8,7 @@ interface Props {
 export const Contact = ({ id }: Props) => {
   return (
     <section id={id} className="relative py-32 bg-accent overflow-hidden">
-      {/* Static Dot Matrix Background */}
+      {/* ドットマトリクス背景 */}
       <div
         className="absolute inset-0 pointer-events-none opacity-20"
         style={{

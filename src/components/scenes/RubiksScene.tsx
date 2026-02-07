@@ -4,7 +4,7 @@ import { Canvas } from '@react-three/fiber';
 import { Float, RoundedBox, Environment, ContactShadows, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 
-// Modern Speedcube Colors (slightly vibrant)
+// スピードキューブ風の鮮やかなカラーパレット
 const CUBE_COLORS = {
   base: "#1a1a1a",  // Matte Black Plastic
   up: "#FFFFFF",    // White
@@ -23,11 +23,11 @@ interface StickerProps {
 
 const Sticker = ({ material, position, rotation }: StickerProps) => (
   <group position={position} rotation={rotation}>
-    {/* High Gloss Plastic Tile/Sticker - Optimized Geometry */}
+    {/* 光沢のあるプラスチック風ステッカー（ジオメトリ最適化済み） */}
     <RoundedBox
         args={[0.85, 0.85, 0.02]}
         radius={0.05}
-        smoothness={2} // Reduced from 4 for performance
+        smoothness={2} // パフォーマンスのため4から削減
         material={material}
     />
   </group>
@@ -40,20 +40,20 @@ interface CubePieceProps {
 
 const CubePiece = ({ position, materials }: CubePieceProps) => {
     const [x, y, z] = position;
-    // Offset for stickers to sit slightly above the surface
+    // ステッカーを面からわずかに浮かせるためのオフセット
     const OFFSET = 0.48;
 
     return (
         <group position={position}>
-            {/* Base Black Cube Frame - Optimized Geometry */}
+            {/* 黒いキューブフレーム（ジオメトリ最適化済み） */}
             <RoundedBox
                 args={[0.96, 0.96, 0.96]}
                 radius={0.08}
-                smoothness={4} // Reduced from 8 for performance
+                smoothness={4} // パフォーマンスのため8から削減
                 material={materials.base}
             />
 
-            {/* Stickers applied to faces based on position */}
+            {/* 位置に応じて各面にステッカーを貼る */}
             {x === 1 && <Sticker material={materials.right} position={[OFFSET, 0, 0]} rotation={[0, Math.PI / 2, 0]} />}
             {x === -1 && <Sticker material={materials.left} position={[-OFFSET, 0, 0]} rotation={[0, -Math.PI / 2, 0]} />}
 
@@ -67,7 +67,7 @@ const CubePiece = ({ position, materials }: CubePieceProps) => {
 };
 
 const RubiksCubeModel = () => {
-    // Memoize materials to prevent recreation on every render (drastically reduces draw overhead)
+    // マテリアルをメモ化して毎回の再生成を防ぐ（描画コストを大幅に削減する）
     const materials = useMemo(() => {
         const stickerSettings = {
             roughness: 0.1,
@@ -108,10 +108,10 @@ const RubiksCubeModel = () => {
     }, [materials]);
 
     return (
-        // Initial rotation adjusted to show:
-        // Top: White
-        // Left: Blue (Back face rotated to front-left)
-        // Right: Orange (Left face rotated to front-right)
+        // 初期回転を調整して以下の面を見せる:
+        // 上面: 白
+        // 左面: 青（背面を左前に回転）
+        // 右面: オレンジ（左面を右前に回転）
         <group rotation={[Math.PI / 6, Math.PI * 0.75, 0]}>
             {pieces}
         </group>
@@ -121,20 +121,20 @@ const RubiksCubeModel = () => {
 export const RubiksScene = () => {
     return (
         <div className="relative w-[320px] h-[320px] md:w-[450px] md:h-[450px] cursor-grab active:cursor-grabbing">
-             {/* Background Glow */}
+             {/* 背景のグロー効果 */}
              <div className="absolute inset-0 bg-gray-200 rounded-full scale-75 opacity-20 blur-[80px] pointer-events-none"></div>
 
              <Canvas shadows camera={{ position: [0, 0, 6], fov: 40 }} dpr={[1, 2]}>
-                {/* 1. Environment Map (HDRI) for realistic reflections */}
+                {/* 1. リアルな反射のための環境マップ（HDRI） */}
                 <Environment preset="city" />
 
-                {/* 2. Lighting Setup */}
+                {/* 2. ライティング設定 */}
                 <ambientLight intensity={0.4} />
                 <directionalLight
                     position={[5, 8, 5]}
                     intensity={2.5}
                     castShadow
-                    shadow-mapSize={[512, 512]} // Reduced shadow map size for performance
+                    shadow-mapSize={[512, 512]} // パフォーマンスのためシャドウマップを縮小
                 />
                 <spotLight
                     position={[-5, 0, -5]}
@@ -149,7 +149,7 @@ export const RubiksScene = () => {
                     color="#fff"
                 />
 
-                {/* Smoother float animation settings */}
+                {/* 滑らかな浮遊アニメーション設定 */}
                 <Float speed={1.5} rotationIntensity={0.4} floatIntensity={0.4} floatingRange={[-0.1, 0.1]}>
                     <RubiksCubeModel />
                 </Float>
@@ -157,7 +157,7 @@ export const RubiksScene = () => {
                 <OrbitControls
                     enableZoom={false}
                     enablePan={false}
-                    enableDamping={true} // Important for smooth feel
+                    enableDamping={true} // 滑らかな操作感のために必須
                     dampingFactor={0.05}
                     autoRotate
                     autoRotateSpeed={3.0}
@@ -171,7 +171,7 @@ export const RubiksScene = () => {
                     scale={12}
                     blur={2.5}
                     far={4}
-                    resolution={256} // Reduced resolution for performance
+                    resolution={256} // パフォーマンスのため解像度を低減
                     color="#000"
                 />
              </Canvas>

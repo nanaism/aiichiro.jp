@@ -43,7 +43,7 @@ export const About = () => {
         <section id={ABOUT_CONTENT.id} className="min-h-[80vh] flex items-center bg-white relative overflow-hidden py-24 border-t border-gray-100">
              <div className="container mx-auto px-6 md:px-12 relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
 
-                 {/* Text Content */}
+                 {/* テキストコンテンツ */}
                  <div className="order-2 md:order-1">
                      <div id="about-vara" ref={varaRef} className="h-20 w-full max-w-[300px] -ml-2"></div>
                      <motion.h2
@@ -74,7 +74,7 @@ export const About = () => {
                      </motion.div>
                  </div>
 
-                 {/* Visual - Rubiks Cube */}
+                 {/* ビジュアル — ルービックキューブ */}
                  <div className="order-1 md:order-2 flex justify-center md:justify-end">
                      <ErrorBoundary><RubiksScene /></ErrorBoundary>
                  </div>

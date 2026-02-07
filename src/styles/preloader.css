@@ -21,7 +21,7 @@
     background: rgba(20, 20, 20, 0.4);
     box-shadow: 0 0 15px rgba(0,0,0,0.5) inset;
 }
-/* Glowing edges for active state */
+/* アクティブ状態で光る辺 */
 .cube-face.glow {
     border-color: #FFCC00;
     box-shadow: 0 0 8px rgba(255, 204, 0, 0.3);
@@ -34,7 +34,7 @@
 .face-top    { transform: rotateX(90deg) translateZ(30px); }
 .face-bottom { transform: rotateX(-90deg) translateZ(30px); }
 
-/* Inner Core */
+/* 内部コア */
 .core-container {
     position: absolute;
     width: 20px;

@@ -14,7 +14,7 @@ export const Preloader = ({ onLoadingComplete, scenesReady = false }: Props) => 
 
   const allReady = (isPageLoaded && scenesReady) || forceReady;
 
-  // Monitor page load status
+  // ページの読み込み状態を監視する
   useEffect(() => {
     const handleLoad = async () => {
       if (document.fonts && document.fonts.ready) {
@@ -33,7 +33,7 @@ export const Preloader = ({ onLoadingComplete, scenesReady = false }: Props) => 
       window.addEventListener('load', handleLoad);
     }
 
-    // Safety fallback: Force completion after 8 seconds even if 3D scenes hang
+    // 安全策: 3Dシーンが応答しなくても8秒後に強制的に完了させる
     const safetyTimer = setTimeout(() => {
       setForceReady(true);
     }, 8000);
@@ -44,25 +44,25 @@ export const Preloader = ({ onLoadingComplete, scenesReady = false }: Props) => 
     };
   }, []);
 
-  // Progress animation loop
+  // プログレスバーのアニメーションループ
   useEffect(() => {
     const interval = setInterval(() => {
       setProgress((prev) => {
-        // If already finished, do nothing
+        // すでに完了していれば何もしない
         if (prev >= 100) return 100;
 
-        // If not all ready, stall at 85
+        // まだ準備が整っていなければ85%付近で待機する
         if (!allReady && prev >= 85) {
             return prev < 85.5 ? prev + 0.1 : prev;
         }
 
-        // If all ready, accelerate to 100
+        // すべて準備完了なら100%まで一気に加速する
         if (allReady) {
             const increment = Math.max(2, (100 - prev) / 4);
             return prev + increment >= 99.5 ? 100 : prev + increment;
         }
 
-        // Normal loading
+        // 通常の読み込み進行
         return prev + 1.5;
       });
     }, 20);
@@ -70,7 +70,7 @@ export const Preloader = ({ onLoadingComplete, scenesReady = false }: Props) => 
     return () => clearInterval(interval);
   }, [allReady]);
 
-  // Check for completion
+  // 完了判定
   useEffect(() => {
     if (progress >= 100) {
       const timer = setTimeout(() => {
@@ -91,7 +91,7 @@ export const Preloader = ({ onLoadingComplete, scenesReady = false }: Props) => 
     >
         <div className="scene-3d mb-12">
             <div className="cube-container">
-                {/* Outer Cube */}
+                {/* 外枠キューブ */}
                 <div className="cube-face face-front glow"></div>
                 <div className="cube-face face-back"></div>
                 <div className="cube-face face-right glow"></div>
@@ -99,7 +99,7 @@ export const Preloader = ({ onLoadingComplete, scenesReady = false }: Props) => 
                 <div className="cube-face face-top glow"></div>
                 <div className="cube-face face-bottom"></div>
 
-                {/* Inner Core */}
+                {/* 内部コア */}
                 <div className="core-container">
                     <div className="core-face cf-front"></div>
                     <div className="core-face cf-back"></div>
@@ -111,7 +111,7 @@ export const Preloader = ({ onLoadingComplete, scenesReady = false }: Props) => 
             </div>
         </div>
 
-        {/* Text Stats */}
+        {/* テキスト表示エリア */}
         <div className="text-center z-10">
             <div className="flex items-end justify-center gap-2 mb-2">
                 <span className="text-6xl font-bold font-sans tracking-tighter leading-none">
@@ -132,7 +132,7 @@ export const Preloader = ({ onLoadingComplete, scenesReady = false }: Props) => 
             </p>
         </div>
 
-        {/* Background Grid */}
+        {/* 背景グリッド */}
         <div
             className="absolute inset-0 pointer-events-none opacity-10"
             style={{

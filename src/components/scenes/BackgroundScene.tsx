@@ -14,11 +14,11 @@ const TechObject = () => {
     const progress = scrollProgress.current;
 
     if (meshRef.current) {
-      // Rotation based on scroll + time
+      // スクロール量と経過時間に基づいて回転させる
       meshRef.current.rotation.y = state.clock.elapsedTime * 0.1 + progress * Math.PI * 2;
       meshRef.current.rotation.x = progress * Math.PI * 0.5;
 
-      // Gentle movement
+      // ゆるやかな上下の揺れ
       meshRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.5) * 0.2;
     }
 
@@ -40,19 +40,19 @@ const TechObject = () => {
 
   return (
     <group ref={meshRef}>
-      {/* Outer Ring */}
+      {/* 外側リング */}
       <mesh ref={ringRef1}>
         <torusGeometry args={[2.5, 0.02, 16, 100]} />
         <meshStandardMaterial color="#111" emissive="#FFCC00" emissiveIntensity={0.5} wireframe />
       </mesh>
 
-      {/* Inner Ring */}
+      {/* 内側リング */}
       <mesh ref={ringRef2}>
         <torusGeometry args={[1.8, 0.05, 16, 50]} />
         <meshStandardMaterial color="#333" wireframe />
       </mesh>
 
-      {/* Central Core - Wireframe */}
+      {/* 中心コア（ワイヤーフレーム） */}
       <mesh>
         <icosahedronGeometry args={[1, 4]} />
         <meshBasicMaterial color="#222" wireframe transparent opacity={0.4} />
@@ -76,15 +76,15 @@ const FloatingParticles = () => {
           (Math.random() - 0.5) * 20,
         ),
         scale: Math.random() * 0.06 + 0.02,
-        // Each particle drifts in a unique direction
+        // 各パーティクルがそれぞれ異なる方向に漂う
         velocity: new THREE.Vector3(
           (Math.random() - 0.5) * 0.6,
           (Math.random() - 0.5) * 0.6,
           (Math.random() - 0.5) * 0.6,
         ),
-        // Individual rotation speed
+        // 個別の回転速度
         rotSpeed: (Math.random() - 0.5) * 2,
-        // Phase offset for organic movement
+        // 自然な動きを出すための位相オフセット
         phase: Math.random() * Math.PI * 2,
       });
     }
@@ -127,12 +127,12 @@ const FloatingParticles = () => {
     for (let i = 0; i < count; i++) {
       const p = particles[i];
 
-      // Move position with velocity + subtle sine wave for organic feel
+      // 速度にサイン波を加えて有機的な揺らぎを生む
       p.position.x += p.velocity.x * 0.008 + Math.sin(t * 0.3 + p.phase) * 0.002;
       p.position.y += p.velocity.y * 0.008 + Math.cos(t * 0.4 + p.phase) * 0.002;
       p.position.z += p.velocity.z * 0.008;
 
-      // Wrap around bounds for seamless looping
+      // 境界を超えたら反対側へワープさせてシームレスにループする
       if (p.position.x > bound) p.position.x = -bound;
       if (p.position.x < -bound) p.position.x = bound;
       if (p.position.y > bound) p.position.y = -bound;
@@ -140,7 +140,7 @@ const FloatingParticles = () => {
       if (p.position.z > bound) p.position.z = -bound;
       if (p.position.z < -bound) p.position.z = bound;
 
-      // Individual rotation
+      // 個別の回転を適用する
       tempEuler.set(t * p.rotSpeed * 0.5, t * p.rotSpeed * 0.3, 0);
       tempQuat.setFromEuler(tempEuler);
       tempScale.set(p.scale, p.scale, p.scale);

@@ -23,7 +23,7 @@ export const TwoColumnSection = ({ id, title, description, tag, visualComponent,
     <section id={id} ref={containerRef} className="py-32 md:py-48 bg-transparent relative z-10 overflow-hidden">
       <div className="container mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
 
-        {/* Visual Side */}
+        {/* ビジュアル側 */}
         <div className={`md:col-span-6 order-1 ${reverse ? 'md:order-2' : 'md:order-1'}`}>
           <motion.div
              initial={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -38,7 +38,7 @@ export const TwoColumnSection = ({ id, title, description, tag, visualComponent,
           </motion.div>
         </div>
 
-        {/* Text Content Side */}
+        {/* テキスト側 */}
         <div className={`md:col-span-6 order-2 ${reverse ? 'md:order-1' : 'md:order-2'}`}>
           <motion.div
             initial="hidden"

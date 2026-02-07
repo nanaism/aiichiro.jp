@@ -4,7 +4,7 @@ import { ContactShadows, Environment, Float, RoundedBox, OrbitControls } from '@
 import * as THREE from 'three';
 
 // -----------------------------------------------------------------------------
-// Constants
+// 定数
 // -----------------------------------------------------------------------------
 
 const ORIGAMI_THEME = {
@@ -20,7 +20,7 @@ const STUD_HEIGHT = 0.15;
 const STUD_RADIUS = 0.25;
 
 // -----------------------------------------------------------------------------
-// Block Component
+// ブロックコンポーネント
 // -----------------------------------------------------------------------------
 
 interface BlockProps {
@@ -37,41 +37,41 @@ const LegoBlock = ({ position, color, delay, isStud = true }: BlockProps) => {
     useFrame((state) => {
         if (!meshRef.current) return;
 
-        // Animation Cycle
+        // アニメーションの1サイクル
         const CYCLE_DURATION = 8;
         const time = state.clock.elapsedTime % CYCLE_DURATION;
 
-        // Fall Animation
-        // Start falling after 'delay'
-        // Fall duration: 0.8s
+        // 落下アニメーション
+        // delay秒後に落下開始
+        // 落下にかかる時間: 0.8秒
         const startFall = delay;
         const endFall = startFall + 0.8;
 
-        // Reset/Explode phase at the end
+        // サイクル終盤のリセット・飛散フェーズ
         const resetTime = CYCLE_DURATION - 1.5;
 
         let y = targetY;
         let scale = 1;
 
         if (time < startFall) {
-            // Waiting above
+            // 上空で待機中
             y = targetY + 10;
             scale = 0;
         } else if (time < endFall) {
-            // Falling
+            // 落下中
             const progress = (time - startFall) / 0.8;
-            // EaseOutBounce-ish (Custom simplified)
+            // バウンス風イージング（簡易版）
             const t = 1 - Math.pow(1 - progress, 3);
             y = (targetY + 10) - (10 * t);
             scale = Math.min(1, progress * 2);
         } else if (time > resetTime) {
-            // Flying away / Resetting
+            // 飛散・リセット中
             const resetProgress = (time - resetTime) / 1.5;
             const t = Math.pow(resetProgress, 2);
             y = targetY + (20 * t);
             scale = 1 - t;
         } else {
-            // Resting in place
+            // 定位置に着地して静止
             y = targetY;
             scale = 1;
         }
@@ -82,12 +82,12 @@ const LegoBlock = ({ position, color, delay, isStud = true }: BlockProps) => {
 
     return (
         <group ref={meshRef}>
-            {/* Main Block Body */}
+            {/* ブロック本体 */}
             <RoundedBox args={[BLOCK_SIZE - 0.05, BLOCK_HEIGHT, BLOCK_SIZE - 0.05]} radius={0.05} smoothness={4}>
                 <meshStandardMaterial color={color} roughness={0.2} metalness={0.1} />
             </RoundedBox>
 
-            {/* Stud on top */}
+            {/* 上面の突起（スタッド） */}
             {isStud && (
                 <mesh position={[0, BLOCK_HEIGHT / 2 + STUD_HEIGHT / 2, 0]}>
                     <cylinderGeometry args={[STUD_RADIUS, STUD_RADIUS, STUD_HEIGHT, 16]} />
@@ -99,7 +99,7 @@ const LegoBlock = ({ position, color, delay, isStud = true }: BlockProps) => {
 };
 
 // -----------------------------------------------------------------------------
-// Scene Construction Logic
+// シーン組み立てロジック
 // -----------------------------------------------------------------------------
 
 const ConstructionModel = () => {
@@ -107,13 +107,13 @@ const ConstructionModel = () => {
         const items: BlockProps[] = [];
 
         const addBlock = (x: number, y: number, z: number, color: string) => {
-            // Convert grid coords to world coords
-            // x, z centered. y moves up.
+            // グリッド座標からワールド座標へ変換する
+            // x, zは中心基準、yは上方向へ積み上がる
             const wx = x * BLOCK_SIZE;
             const wz = z * BLOCK_SIZE;
-            const wy = y * BLOCK_HEIGHT - 1.5; // Offset to center vertically
+            const wy = y * BLOCK_HEIGHT - 1.5; // 垂直方向の中心を合わせるオフセット
 
-            // Delay based on Y level (bottom first) and then random/spiral
+            // Y方向の層に応じたディレイ（下層から順に）＋螺旋状のランダム遅延
             const levelDelay = y * 0.5;
             const randomDelay = Math.random() * 0.3;
             const spiralDelay = (Math.atan2(x, z) + Math.PI) * 0.1;
@@ -126,14 +126,14 @@ const ConstructionModel = () => {
             });
         };
 
-        // Level 0: Base 3x3 (Black)
+        // レベル0: 3x3の土台（黒）
         for (let x = -1; x <= 1; x++) {
             for (let z = -1; z <= 1; z++) {
                 addBlock(x, 0, z, ORIGAMI_THEME.black);
             }
         }
 
-        // Level 1: Ring (White) + Center (Black)
+        // レベル1: 外周（白）＋中央（黒）
         for (let x = -1; x <= 1; x++) {
             for (let z = -1; z <= 1; z++) {
                 if (x === 0 && z === 0) {
@@ -144,20 +144,20 @@ const ConstructionModel = () => {
             }
         }
 
-        // Level 2: Cross (Accent) + Corners (White)
+        // レベル2: 十字（アクセント色）＋四隅（白）
         addBlock(0, 2, 0, ORIGAMI_THEME.accent);
         addBlock(1, 2, 0, ORIGAMI_THEME.accent);
         addBlock(-1, 2, 0, ORIGAMI_THEME.accent);
         addBlock(0, 2, 1, ORIGAMI_THEME.accent);
         addBlock(0, 2, -1, ORIGAMI_THEME.accent);
 
-        // Corners L2
+        // レベル2の四隅
         addBlock(1, 2, 1, ORIGAMI_THEME.white);
         addBlock(-1, 2, 1, ORIGAMI_THEME.white);
         addBlock(1, 2, -1, ORIGAMI_THEME.white);
         addBlock(-1, 2, -1, ORIGAMI_THEME.white);
 
-        // Level 3: Small Tower Top (Accent)
+        // レベル3: 最上段の小さな塔（アクセント色）
         addBlock(0, 3, 0, ORIGAMI_THEME.accent);
 
         return items;
@@ -173,13 +173,13 @@ const ConstructionModel = () => {
 };
 
 // -----------------------------------------------------------------------------
-// Main Component
+// メインコンポーネント
 // -----------------------------------------------------------------------------
 
 export const BuildingBlocksScene = () => {
     return (
         <div className="w-full h-[500px] flex items-center justify-center relative bg-[#F8F8F8] rounded-sm overflow-hidden border border-gray-200 shadow-inner">
-            {/* Background Grid */}
+            {/* 背景のドットグリッド */}
             <div
                 className="absolute inset-0 opacity-30 pointer-events-none"
                 style={{
@@ -189,8 +189,8 @@ export const BuildingBlocksScene = () => {
             />
 
             {/*
-            Setup Camera via Canvas props to ensure R3F handles the default view correctly.
-            OrbitControls ensures the camera looks at [0,0,0] where the model is.
+            R3Fが正しいデフォルトビューを構築できるよう、Canvasのpropsでカメラを設定する。
+            OrbitControlsがカメラの注視点を[0,0,0]のモデル位置に向ける。
         */}
             <Canvas shadows camera={{ position: [8, 8, 8], fov: 35 }} className="z-10">
                 <ambientLight intensity={0.6} />
@@ -224,7 +224,7 @@ export const BuildingBlocksScene = () => {
                 />
             </Canvas>
 
-            {/* UI Overlay */}
+            {/* UIオーバーレイ */}
             <div className="absolute bottom-6 left-6 text-left pointer-events-none z-20">
                 <div className="flex items-center gap-2 mb-2">
                     <div className="w-2 h-2 rounded-full bg-accent animate-pulse"></div>
@@ -236,7 +236,7 @@ export const BuildingBlocksScene = () => {
                 </div>
             </div>
 
-            {/* Floating Tag */}
+            {/* 浮遊するコードタグ */}
             <div className="absolute top-6 right-6 font-mono text-[9px] text-gray-400 pointer-events-none text-right hidden md:block">
                 <div>import &#123; Module &#125; from 'core';</div>
                 <div>const stack = new Stack();</div>
