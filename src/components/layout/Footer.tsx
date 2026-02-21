@@ -14,6 +14,10 @@ export const Footer = () => {
              <a href="https://x.com/oga_aiichiro" target="_blank" rel="noreferrer" aria-label="Twitter / X (opens in new tab)" className="hover:text-accent transition-colors">Twitter / X</a>
              <a href="https://github.com/nanaism" target="_blank" rel="noreferrer" aria-label="GitHub (opens in new tab)" className="hover:text-accent transition-colors">GitHub</a>
              <a href="https://qiita.com/oga_aiichiro" target="_blank" rel="noreferrer" aria-label="Qiita (opens in new tab)" className="hover:text-accent transition-colors">Qiita</a>
+             <a href="https://zenn.dev/lv" target="_blank" rel="noreferrer" aria-label="Zenn (opens in new tab)" className="hover:text-accent transition-colors">Zenn</a>
+             <a href="https://connpass.com/user/ai-oga" target="_blank" rel="noreferrer" aria-label="connpass (opens in new tab)" className="hover:text-accent transition-colors">connpass</a>
+             <a href="https://speakerdeck.com/nanaism" target="_blank" rel="noreferrer" aria-label="Speaker Deck (opens in new tab)" className="hover:text-accent transition-colors">Speaker Deck</a>
+             <a href="https://oga.aiichiro.jp" target="_blank" rel="noreferrer" aria-label="Misskey (opens in new tab)" className="hover:text-accent transition-colors">Misskey</a>
           </div>
           <p className="mt-8 text-[10px] text-gray-600">
             © {new Date().getFullYear()} AIICHIRO OGA. ALL RIGHTS RESERVED.

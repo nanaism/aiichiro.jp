@@ -64,7 +64,7 @@ export const TECH_STACK_CONTENT = {
     {
       title: "AI-Native Engineering",
       description: "エージェントと共に創る、開発の未来",
-      skills: ["Cursor", "Claude Code", "GitHub Copilot Agent", "Google AI Studio", "Gemini API", "Perplexity"]
+      skills: ["Claude Code", "Codex", "Antigravity", "GitHub Copilot", "GitHub Coding Agent", "Perplexity"]
     }
   ]
 };
@@ -76,6 +76,39 @@ Javaの競技プログラミングからキャリアをスタートし、
 現在はフルスタック領域まで幅を広げています。
 新しい技術に触れ、手を動かしてモノを作るのが好きです。`,
   tag: "Profile"
+};
+
+export const OUTPUT_CONTENT = {
+  tag: "Output",
+  title: "発信力",
+  description: "技術記事の執筆、イベント登壇、勉強会への参加など、\nインプットだけでなくアウトプットも大切にしています。",
+  platforms: [
+    {
+      name: "Qiita",
+      url: "https://qiita.com/oga_aiichiro",
+      description: "技術Tips・備忘録",
+    },
+    {
+      name: "Zenn",
+      url: "https://zenn.dev/lv",
+      description: "技術記事・スクラップ",
+    },
+    {
+      name: "connpass",
+      url: "https://connpass.com/user/ai-oga",
+      description: "勉強会・カンファレンス",
+    },
+    {
+      name: "Speaker Deck",
+      url: "https://speakerdeck.com/nanaism",
+      description: "登壇スライド",
+    },
+    {
+      name: "Misskey",
+      url: "https://oga.aiichiro.jp",
+      description: "自宅鯖から提供している個人ブログ",
+    },
+  ],
 };
 
 export const CONTACT_CONTENT = {

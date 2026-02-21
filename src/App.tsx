@@ -7,15 +7,17 @@ import { TwoColumnSection } from './components/layout/TwoColumnSection';
 import { About } from './components/sections/About';
 import { TechStack } from './components/sections/TechStack';
 import { Contact } from './components/sections/Contact';
+import { Output } from './components/sections/Output';
 import { Footer } from './components/layout/Footer';
 import { Preloader } from './components/ui/Preloader';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
 import { SECTION_IDS } from './constants';
-import { POLICY_CONTENT, PROFILE_CONTENT } from './data/content';
+import { POLICY_CONTENT } from './data/content';
 
 // シーンコンポーネント
 import { BuildingBlocksScene } from './components/scenes/BuildingBlocksScene';
-import { ProfileScene } from './components/scenes/ProfileScene';
+// ProfileScene は未使用だが今後復活の可能性あり
+// import { ProfileScene } from './components/scenes/ProfileScene';
 
 const App = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -68,14 +70,7 @@ const App = () => {
 
             <TechStack />
 
-            <TwoColumnSection
-              id={SECTION_IDS.PROFILE}
-              title={PROFILE_CONTENT.title}
-              description={PROFILE_CONTENT.description}
-              tag={PROFILE_CONTENT.tag}
-              visualComponent={<ErrorBoundary><ProfileScene /></ErrorBoundary>}
-              reverse={true}
-            />
+            <Output />
 
             <Contact id={SECTION_IDS.CONTACT} />
           </main>
